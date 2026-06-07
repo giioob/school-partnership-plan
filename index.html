@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校企共建 · 新媒体直播实训基地合作方案</title>
+<style>
+  :root{
+    --paper:#FBF6EC;
+    --paper-2:#F4ECDB;
+    --ink:#1B2A30;
+    --ink-soft:#42565E;
+    --navy:#10384F;
+    --navy-2:#16506E;
+    --gold:#C0882E;
+    --gold-soft:#D9A94A;
+    --coral:#C5452F;
+    --line:rgba(27,42,48,.12);
+    --shadow:0 18px 50px -22px rgba(16,56,79,.45);
+    --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.75;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 纸纹噪点 */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  }
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 22px}
+  section{position:relative;z-index:1}
+
+  /* 通用标题 */
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;letter-spacing:.28em;font-weight:600;color:var(--gold);
+    text-transform:uppercase;margin-bottom:18px;
+  }
+  .kicker::before{content:"";width:26px;height:1.5px;background:var(--gold)}
+  h2.sec-title{
+    font-family:var(--serif);font-weight:700;color:var(--navy);
+    font-size:clamp(28px,7vw,40px);line-height:1.25;letter-spacing:.01em;margin-bottom:14px;
+  }
+  .sec-sub{color:var(--ink-soft);font-size:clamp(15px,3.6vw,17px);max-width:48ch}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+    padding:90px 0 70px;
+    background:
+      radial-gradient(120% 80% at 85% -10%,rgba(192,136,46,.16),transparent 55%),
+      radial-gradient(100% 70% at -10% 110%,rgba(16,56,79,.14),transparent 50%),
+      var(--paper);
+    overflow:hidden;
+  }
+  .hero .brand{
+    font-size:13px;letter-spacing:.3em;color:var(--ink-soft);font-weight:600;margin-bottom:30px;
+    opacity:0;animation:rise .9s .1s forwards;
+  }
+  .hero .brand b{color:var(--navy)}
+  .hero h1{
+    font-family:var(--serif);font-weight:800;color:var(--navy);
+    font-size:clamp(38px,11vw,68px);line-height:1.16;letter-spacing:.01em;
+  }
+  .hero h1 .l{display:block;opacity:0;transform:translateY(26px);animation:rise .9s forwards}
+  .hero h1 .l:nth-child(1){animation-delay:.25s}
+  .hero h1 .l:nth-child(2){animation-delay:.42s}
+  .hero h1 .gold{color:var(--gold);position:relative}
+  .hero h1 .gold::after{
+    content:"";position:absolute;left:0;bottom:.08em;width:100%;height:.14em;
+    background:linear-gradient(90deg,var(--gold-soft),transparent);border-radius:2px;
+  }
+  .hero .lead{
+    margin-top:28px;font-size:clamp(16px,4.3vw,20px);color:var(--ink-soft);max-width:32ch;
+    opacity:0;animation:rise .9s .62s forwards;
+  }
+  .hero .meta{
+    margin-top:40px;display:flex;flex-wrap:wrap;gap:10px;
+    opacity:0;animation:rise .9s .8s forwards;
+  }
+  .hero .chip{
+    font-size:13.5px;color:var(--navy);background:rgba(16,56,79,.07);
+    border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-weight:600;
+  }
+  .scroll-hint{
+    margin-top:54px;font-size:12px;letter-spacing:.2em;color:var(--ink-soft);
+    display:flex;align-items:center;gap:10px;opacity:0;animation:rise .9s 1s forwards;
+  }
+  .scroll-hint .dot{width:22px;height:34px;border:1.5px solid var(--ink-soft);border-radius:12px;position:relative;flex:none}
+  .scroll-hint .dot::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;background:var(--ink-soft);border-radius:2px;animation:scroll 1.6s infinite}
+  @keyframes scroll{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+
+  /* ===== SECTION SHELL ===== */
+  .block{padding:78px 0;border-top:1px solid var(--line)}
+  .block.alt{background:linear-gradient(180deg,var(--paper-2),var(--paper))}
+
+  /* ===== 风口 ===== */
+  .gap-grid{margin-top:34px;display:grid;gap:14px}
+  .gap-card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;
+    box-shadow:0 8px 26px -20px rgba(16,56,79,.4);
+  }
+  .gap-card .ic{font-family:var(--serif);font-size:30px;color:var(--gold);line-height:1;margin-bottom:12px}
+  .gap-card h4{font-size:17.5px;color:var(--navy);margin-bottom:6px;font-weight:700}
+  .gap-card p{font-size:14.5px;color:var(--ink-soft)}
+  .pull{
+    margin-top:30px;font-family:var(--serif);font-size:clamp(20px,5.4vw,26px);color:var(--ink);
+    line-height:1.5;padding-left:20px;border-left:4px solid var(--gold);
+  }
+  .pull b{color:var(--navy)}
+
+  /* ===== 实力背书 ===== */
+  .cred-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .cred-tags span{
+    font-size:13px;font-weight:600;color:var(--navy);background:rgba(192,136,46,.12);
+    border:1px solid rgba(192,136,46,.3);border-radius:8px;padding:7px 12px;
+  }
+  .local{
+    margin-top:30px;background:var(--navy);color:#fff;border-radius:20px;padding:30px 24px 26px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .local::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(217,169,74,.5),transparent 70%)}
+  .local .lt{position:relative;font-size:12.5px;letter-spacing:.22em;color:var(--gold-soft);font-weight:700;margin-bottom:4px}
+  .local h3{position:relative;font-family:var(--serif);font-size:22px;margin-bottom:20px;font-weight:700}
+  .case{position:relative;border-top:1px solid rgba(255,255,255,.16);padding:18px 0}
+  .case:last-child{padding-bottom:0}
+  .case .cn{font-size:15.5px;font-weight:700;margin-bottom:14px;color:#fff}
+  .case .cn em{font-style:normal;color:var(--gold-soft);font-size:12.5px;font-weight:600;margin-left:8px;letter-spacing:.05em}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .num .v{font-family:var(--serif);font-weight:800;font-size:clamp(24px,7vw,32px);color:var(--gold-soft);line-height:1}
+  .num .v small{font-size:14px;margin-left:2px}
+  .num .k{font-size:11.5px;color:rgba(255,255,255,.72);margin-top:6px;letter-spacing:.02em}
+  .replicable{
+    margin-top:22px;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:18px 18px;box-shadow:0 8px 26px -20px rgba(16,56,79,.4);
+  }
+  .replicable .b{font-family:var(--serif);font-size:26px;color:var(--coral);line-height:1;flex:none}
+  .replicable p{font-size:14.5px;color:var(--ink-soft)}
+  .replicable p b{color:var(--navy)}
+
+  /* ===== 三大价值 概览 ===== */
+  .value-head .sec-sub{margin-bottom:6px}
+  .value-list{margin-top:30px;display:grid;gap:0}
+  .vrow{
+    display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline;
+    padding:22px 0;border-bottom:1px solid var(--line);
+  }
+  .vrow:first-child{border-top:1px solid var(--line)}
+  .vrow .no{font-family:var(--serif);font-size:34px;font-weight:800;color:var(--gold);line-height:1}
+  .vrow h4{font-size:18px;color:var(--navy);font-weight:700;margin-bottom:4px}
+  .vrow p{font-size:14.5px;color:var(--ink-soft)}
+
+  /* ===== 钩子详述 ===== */
+  .hook{padding:64px 0;border-top:1px solid var(--line)}
+  .hook .tag{font-size:12.5px;letter-spacing:.2em;font-weight:700;color:var(--gold);margin-bottom:10px}
+  .hook h3{font-family:var(--serif);font-size:clamp(24px,6.4vw,32px);color:var(--navy);line-height:1.3;margin-bottom:16px;font-weight:700}
+  .hook .desc{font-size:15.5px;color:var(--ink-soft);margin-bottom:22px}
+  .point{display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-top:1px dashed var(--line)}
+  .point .mk{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px;flex:none;box-shadow:0 0 0 4px rgba(192,136,46,.16)}
+  .point p{font-size:15px;color:var(--ink)}
+  .point p b{color:var(--navy)}
+  .highlight-box{
+    margin-top:22px;background:linear-gradient(135deg,rgba(16,56,79,.06),rgba(192,136,46,.08));
+    border:1px solid var(--line);border-radius:14px;padding:20px 20px;
+  }
+  .highlight-box .hh{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.1em;margin-bottom:8px}
+  .highlight-box p{font-size:15px;color:var(--ink)}
+  .highlight-box p b{color:var(--coral)}
+
+  /* 培养路径 */
+  .path{margin-top:26px;display:grid;gap:12px}
+  .step{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .step .si{font-family:var(--serif);font-weight:800;font-size:18px;color:#fff;background:var(--navy);width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+  .step .st{font-size:15px;font-weight:600;color:var(--navy)}
+  .step .sd{font-size:13px;color:var(--ink-soft)}
+
+  /* ===== 模式 + 时间轴 ===== */
+  .duo{margin-top:30px;display:grid;gap:14px}
+  .side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;box-shadow:0 8px 26px -20px rgba(16,56,79,.4)}
+  .side h4{font-size:16px;color:var(--gold);letter-spacing:.06em;margin-bottom:14px;font-weight:700}
+  .side ul{list-style:none}
+  .side li{font-size:14.5px;color:var(--ink);padding:8px 0 8px 22px;position:relative}
+  .side li::before{content:"✓";position:absolute;left:0;color:var(--navy);font-weight:800}
+  .side.school h4{color:var(--navy)}
+
+  .timeline{margin-top:34px;position:relative;padding-left:26px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--navy))}
+  .tl{position:relative;padding:0 0 26px}
+  .tl:last-child{padding-bottom:0}
+  .tl::before{content:"";position:absolute;left:-26px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--gold)}
+  .tl .ph{font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.08em;margin-bottom:3px}
+  .tl h5{font-size:16px;color:var(--navy);margin-bottom:3px;font-weight:700}
+  .tl p{font-size:14px;color:var(--ink-soft)}
+
+  /* ===== CTA ===== */
+  .cta{
+    padding:84px 0 76px;background:
+      radial-gradient(120% 90% at 50% -10%,rgba(192,136,46,.2),transparent 55%),
+      var(--navy);
+    color:#fff;text-align:center;border-top:none;
+  }
+  .cta .kicker{color:var(--gold-soft)}
+  .cta .kicker::before{background:var(--gold-soft)}
+  .cta h2{font-family:var(--serif);font-size:clamp(28px,7.5vw,42px);font-weight:800;line-height:1.3;margin-bottom:18px}
+  .cta h2 .g{color:var(--gold-soft)}
+  .cta p{color:rgba(255,255,255,.8);font-size:16px;max-width:30ch;margin:0 auto 36px}
+  .contact{display:grid;gap:12px;max-width:420px;margin:0 auto}
+  .crow{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:15px 18px}
+  .crow .ck{font-size:13.5px;color:var(--gold-soft);font-weight:600}
+  .crow .cv{font-size:15px;color:#fff;font-weight:600;letter-spacing:.02em}
+  .foot{margin-top:42px;font-size:12px;color:rgba(255,255,255,.45);letter-spacing:.04em}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media(min-width:680px){
+    .gap-grid{grid-template-columns:repeat(3,1fr)}
+    .duo{grid-template-columns:1fr 1fr}
+  }
+  /* ===== 打印 / PDF 适配 ===== */
+  @media print{
+    @page{size:A4;margin:14mm}
+    html,body{background:#fff}
+    body::before{display:none}
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    .reveal{opacity:1!important;transform:none!important;transition:none!important}
+    .hero{min-height:auto;padding:24mm 0 16mm}
+    .hero h1 .l,.hero .brand,.hero .lead,.hero .meta,.hero .scroll-hint{opacity:1!important;transform:none!important;animation:none!important}
+    .scroll-hint{display:none}
+    .block,.hook{padding:30px 0}
+    section{break-inside:avoid}
+    .gap-card,.local,.case,.side,.tl,.step,.vrow,.point,.crow,.replicable,.highlight-box,.path,.value-list,.nums{break-inside:avoid}
+    .cta{padding:40px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><b>弘计划</b> &nbsp;×&nbsp; 贵校 · 校企共建</div>
+    <h1>
+      <span class="l">以真实项目育人</span>
+      <span class="l">让学生<span class="gold">毕业即就业</span></span>
+    </h1>
+    <p class="lead">校企共建 · 新媒体（酒旅直播）实训基地合作方案</p>
+    <div class="meta">
+      <span class="chip">抖音官方服务商</span>
+      <span class="chip">真实直播间 · 真实项目</span>
+      <span class="chip">本地落地 · 成果可见</span>
+    </div>
+    <div class="scroll-hint"><span class="dot"></span><span>向下了解合作</span></div>
+  </div>
+</header>
+
+<!-- ===== 行业风口 ===== -->
+<section class="block">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">为什么是现在</span></div>
+    <h2 class="sec-title reveal">新媒体直播爆发<br>人才缺口正在拉大</h2>
+    <p class="sec-sub reveal">抖音本地生活与酒旅直播进入高速增长期，行业极度渴求"能上手、出结果"的直播运营人才——而这正是传统课堂难以培养的能力。</p>
+    <div class="gap-grid">
+      <div class="gap-card reveal d1"><div class="ic">壹</div><h4>行业要人</h4><p>酒旅直播赛道高速扩张，专业主播与运营人才长期紧缺，岗位需求旺盛。</p></div>
+      <div class="gap-card reveal d2"><div class="ic">贰</div><h4>学校有人</h4><p>院校拥有充沛、可塑性强的学生资源，却缺少真实项目与实战出口。</p></div>
+      <div class="gap-card reveal d3"><div class="ic">叁</div><h4>缺一座桥</h4><p>把"真项目、真平台、真岗位"引入校园，让人才与产业直接对接。</p></div>
+    </div>
+    <p class="pull reveal">我们要做的，就是把<b>真实的产业项目</b>搬进校园，<br>让学生在真直播间里成长为<b>抢手的行业人才</b>。</p>
+  </div>
+</section>
+
+<!-- ===== 实力背书 ===== -->
+<section class="block alt">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">我们是谁 · 凭什么</span></div>
+    <h2 class="sec-title reveal">在本地，<br>我们已经做出过成绩</h2>
+    <p class="sec-sub reveal">抖音官方认证服务商，深耕酒旅与文旅直播多年，常州 / 合肥 / 连云港三地布局，服务上千家客户。</p>
+    <div class="cred-tags reveal d1">
+      <span>抖音官方服务商</span>
+      <span>二星服务商资质</span>
+      <span>酒旅直播 MCN</span>
+      <span>矩阵年成交 2 亿+</span>
+      <span>100+ 合作客户</span>
+      <span>头部达人 · 单场破百万</span>
+    </div>
+
+    <div class="local reveal d2">
+      <div class="lt">连云港 · 本地实证</div>
+      <h3>家门口的真实战绩</h3>
+      <div class="case">
+        <div class="cn">连云港园博园<em>文旅融合标杆</em></div>
+        <div class="nums">
+          <div class="num"><div class="v" data-to="1800">1800<small>+</small></div><div class="k">抖音播放（万+）</div></div>
+          <div class="num"><div class="v" data-to="600">600<small>+</small></div><div class="k">拉动周边消费（万+）</div></div>
+          <div class="num"><div class="v" data-to="8">8<small>+</small></div><div class="k">国庆入园（万人次）</div></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="cn">山海胜境女儿国<em>沉浸式文旅 IP</em></div>
+        <div class="nums">
+          <div class="num"><div class="v" data-to="1200">1200<small>+</small></div><div class="k">话题播放（万+）</div></div>
+          <div class="num"><div class="v" data-to="3">3<small>+</small></div><div class="k">预售门票（万张）</div></div>
+          <div class="num"><div class="v" data-to="10">10<small>+</small></div><div class="k">在线互动（万人次）</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="replicable reveal d3">
+      <div class="b">已</div>
+      <p>校企合作模式<b>并非纸上设想</b>——我们已与<b>无锡江南影视学院</b>正式落地，学生正在真实直播间产出内容、积累实战。<b>成熟模式，可直接复制到贵校。</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 三大价值 概览 ===== -->
+<section class="block value-head">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">给学校带来什么</span></div>
+    <h2 class="sec-title reveal">三重价值<br>直达学校核心关切</h2>
+    <p class="sec-sub reveal">不增加学校投入负担，把产业资源转化为学校看得见的办学成果。</p>
+    <div class="value-list">
+      <div class="vrow reveal d1"><div class="no">01</div><div><h4>提升就业率</h4><p>对口岗位 + 优秀学生提前签约，毕业即上岗。</p></div></div>
+      <div class="vrow reveal d2"><div class="no">02</div><div><h4>打造招生卖点</h4><p>产教融合特色专业方向，差异化招生亮点。</p></div></div>
+      <div class="vrow reveal d3"><div class="no">03</div><div><h4>真实实训 · 学生创收</h4><p>真设备真项目，学生在实战中成长并获得回报。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 钩子① 就业率 ===== -->
+<section class="hook">
+  <div class="wrap">
+    <div class="reveal"><div class="tag">价值 · 壹</div></div>
+    <h3 class="reveal">让"就业率"<br>从数字变成口碑</h3>
+    <p class="desc reveal">直播运营是当下最缺人、也最好就业的方向之一。学生在校期间就接触真实岗位，毕业时已具备即战力。</p>
+    <div class="reveal d1">
+      <div class="point"><span class="mk"></span><p><b>对口就业</b>：直播运营、短视频策划、达人助理等岗位需求旺盛，专业对口、出口清晰。</p></div>
+      <div class="point"><span class="mk"></span><p><b>优秀提前签约</b>：表现突出的学生可提前锁定，并提供高于市场水平的薪资待遇，给学生安全感。</p></div>
+      <div class="point"><span class="mk"></span><p><b>缩短适应期</b>：在校已完成真实岗位训练，入职即上手，企业认可度高。</p></div>
+    </div>
+    <div class="highlight-box reveal d2">
+      <div class="hh">就业保障</div>
+      <p>对接优秀学生，给出<b>高于市场价的薪资</b>（如市场约 5000、我们给到 6000），让"留得下、干得久"。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 钩子② 招生卖点 ===== -->
+<section class="hook" style="background:linear-gradient(180deg,var(--paper-2),var(--paper))">
+  <div class="wrap">
+    <div class="reveal"><div class="tag">价值 · 贰</div></div>
+    <h3 class="reveal">一个能写进招生简章的<br>差异化亮点</h3>
+    <p class="desc reveal">"与抖音官方服务商共建新媒体直播实训基地"——这是同类院校少有的产教融合特色，天然具备招生吸引力。</p>
+    <div class="reveal d1">
+      <div class="point"><span class="mk"></span><p><b>特色专业方向</b>：新媒体直播运营，紧贴产业前沿，区别于传统专业设置。</p></div>
+      <div class="point"><span class="mk"></span><p><b>权威背书</b>：抖音官方服务商共建，专业含金量与可信度直接拉满。</p></div>
+      <div class="point"><span class="mk"></span><p><b>看得见的成果</b>：学生真实作品、真实业绩可作为招生宣传与开放日展示素材。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 钩子③ 真实实训 + 创收 ===== -->
+<section class="hook">
+  <div class="wrap">
+    <div class="reveal"><div class="tag">价值 · 叁</div></div>
+    <h3 class="reveal">真设备 · 真项目<br>学生在实战中成长并获益</h3>
+    <p class="desc reveal">区别于纸上教学，我们带来真实的直播间、真实的品牌项目与平台资源，让每一次实训都是一次真实的职业演练。</p>
+    <div class="reveal d1">
+      <div class="point"><span class="mk"></span><p><b>真实场景</b>：真直播间、真设备、真品牌项目，所学即所用。</p></div>
+      <div class="point"><span class="mk"></span><p><b>真实产出</b>：学生在实训中沉淀真实作品与数据，丰富个人履历。</p></div>
+      <div class="point"><span class="mk"></span><p><b>实训回报</b>：参与项目的学生可获得相应的实训补贴与收入，激发积极性。</p></div>
+    </div>
+
+    <h4 style="font-family:var(--serif);color:var(--navy);font-size:19px;margin-top:34px" class="reveal d1">系统化培养路径</h4>
+    <div class="path">
+      <div class="step reveal d1"><div class="si">1</div><div><div class="st">理论筑基</div><div class="sd">基础理论 · 营销与运营知识 · 话术与开播规范</div></div></div>
+      <div class="step reveal d2"><div class="si">2</div><div><div class="st">实战训练</div><div class="sd">围绕真实货盘撰写直播稿 · 反复打磨节奏与状态</div></div></div>
+      <div class="step reveal d3"><div class="si">3</div><div><div class="st">上岗实操</div><div class="sd">进入真实直播间实战，由专业团队带教提升</div></div></div>
+      <div class="step reveal d4"><div class="si">4</div><div><div class="st">择优签约</div><div class="sd">表现优异者提前签约，对接正式岗位</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 模式 + 时间轴 ===== -->
+<section class="block alt">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">怎么合作 · 怎么落地</span></div>
+    <h2 class="sec-title reveal">分工清晰<br>共建一座实训基地</h2>
+    <p class="sec-sub reveal">校方与机构各展所长，共同挂牌"新媒体直播实训基地"，把资源拧成一股绳。</p>
+    <div class="duo">
+      <div class="side school reveal d1">
+        <h4>学校提供</h4>
+        <ul>
+          <li>实训场地与基础环境</li>
+          <li>参与学生与日常组织</li>
+          <li>教学与管理上的配合</li>
+        </ul>
+      </div>
+      <div class="side reveal d2">
+        <h4>我们提供</h4>
+        <ul>
+          <li>专业直播设备与搭建</li>
+          <li>师资团队与系统课程</li>
+          <li>真实项目与平台资源</li>
+          <li>就业岗位与签约通道</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl reveal d1"><div class="ph">第一阶段</div><h5>启动共建</h5><p>挂牌实训基地，完成场地与设备搭建，开课筑基。</p></div>
+      <div class="tl reveal d2"><div class="ph">第二阶段</div><h5>暑期实训孵化</h5><p>系统培养 + 实战训练，学生进入真实直播间练兵。</p></div>
+      <div class="tl reveal d3"><div class="ph">第三阶段</div><h5>旺季实战</h5><p>对接旺季真实项目，学生在高强度实战中快速成长。</p></div>
+      <div class="tl reveal d4"><div class="ph">第四阶段</div><h5>成果沉淀</h5><p>形成就业成果与教学案例，优秀学生择优签约。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+  <div class="wrap">
+    <span class="kicker">携手共赢</span>
+    <h2 class="reveal">让产业资源走进校园<br>共育<span class="g">面向未来的人才</span></h2>
+    <p class="reveal d1">诚邀贵校达成初步合作意向，我们将携完整方案进一步面谈。</p>
+    <div class="contact reveal d2">
+      <div class="crow"><span class="ck">项目对接人</span><span class="cv">【姓名 / 职务】</span></div>
+      <div class="crow"><span class="ck">联系电话</span><span class="cv">【电话】</span></div>
+      <div class="crow"><span class="ck">微 信</span><span class="cv">【微信号】</span></div>
+    </div>
+    <div class="foot">© 2026 弘计划 · 校企共建 · 新媒体直播实训基地合作方案</div>
+  </div>
+</section>
+
+<script>
+  // 打印 / PDF 模式：直接显形 + 数字显示最终值，跳过所有动画
+  const isPrint = window.matchMedia && window.matchMedia('print').matches;
+  if(isPrint){
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  } else {
+  // 滚动渐显
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.16,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // 数字滚动
+  const fmt=n=>Number.isInteger(n)?n:n.toFixed(0);
+  const countIO=new IntersectionObserver((es)=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const el=e.target,to=parseFloat(el.dataset.to),dur=1100,t0=performance.now();
+      const tick=(t)=>{
+        const p=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-p,3),val=to*ease;
+        el.innerHTML=fmt(val)+'<small>+</small>';
+        if(p<1)requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      countIO.unobserve(el);
+    })
+  },{threshold:.5});
+  document.querySelectorAll('[data-to]').forEach(el=>countIO.observe(el));
+  }
+</script>
+</body>
+</html>
