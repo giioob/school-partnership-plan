@@ -218,6 +218,21 @@
   .crow .cv{font-size:15px;color:#fff;font-weight:600;letter-spacing:.02em}
   .foot{margin-top:42px;font-size:12px;color:rgba(255,255,255,.45);letter-spacing:.04em}
 
+  /* ===== 专业对口（v2）===== */
+  .match{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:var(--shadow)}
+  .match-row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+  .mcol .ml{font-size:11.5px;letter-spacing:.14em;color:var(--ink-soft);font-weight:700;margin-bottom:10px;text-align:center}
+  .mtags{display:flex;flex-direction:column;gap:8px}
+  .mtags span{font-size:12.5px;font-weight:600;color:var(--navy);background:rgba(16,56,79,.06);border:1px solid var(--line);border-radius:9px;padding:8px 9px;text-align:center;line-height:1.35}
+  .mtags.gold span{color:#7a5212;background:rgba(192,136,46,.13);border-color:rgba(192,136,46,.32)}
+  .mx{font-family:var(--serif);font-size:24px;color:var(--gold);font-weight:800}
+  .meq{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);text-align:center;font-family:var(--serif);font-size:clamp(15px,4.2vw,19px);color:var(--navy);font-weight:700;line-height:1.5}
+  .meq b{color:var(--gold)}
+  .why-grid{margin-top:16px;display:grid;gap:12px}
+  .why{background:linear-gradient(135deg,rgba(16,56,79,.05),rgba(192,136,46,.07));border:1px solid var(--line);border-radius:14px;padding:18px 18px}
+  .why h4{font-size:16px;color:var(--gold);font-weight:700;margin-bottom:6px}
+  .why p{font-size:14.5px;color:var(--ink-soft)}
+
   /* reveal */
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
@@ -227,6 +242,7 @@
   @media(min-width:680px){
     .gap-grid{grid-template-columns:repeat(3,1fr)}
     .duo{grid-template-columns:1fr 1fr}
+    .why-grid{grid-template-columns:repeat(3,1fr)}
   }
   /* ===== 打印 / PDF 适配 ===== */
   @media print{
@@ -258,6 +274,7 @@
     <p class="lead">校企共建 · 新媒体（酒旅直播）实训基地合作方案</p>
     <div class="meta">
       <span class="chip">抖音官方服务商</span>
+      <span class="chip">酒店 · 电商专业对口</span>
       <span class="chip">真实直播间 · 真实项目</span>
       <span class="chip">本地落地 · 成果可见</span>
     </div>
@@ -277,6 +294,44 @@
       <div class="gap-card reveal d3"><div class="ic">叁</div><h4>缺一座桥</h4><p>把"真项目、真平台、真岗位"引入校园，让人才与产业直接对接。</p></div>
     </div>
     <p class="pull reveal">我们要做的，就是把<b>真实的产业项目</b>搬进校园，<br>让学生在真直播间里成长为<b>抢手的行业人才</b>。</p>
+  </div>
+</section>
+
+<!-- ===== 专业对口（v2 新增 · 核心差异点）===== -->
+<section class="block">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">我们的独特之处</span></div>
+    <h2 class="sec-title reveal">不是泛泛直播<br>是<span style="color:var(--gold)">对口专业</span>的实训</h2>
+    <p class="sec-sub reveal">我们深耕酒旅赛道，带来的是真实的酒店与文旅产品。这让贵校的相关专业，第一次能"学以致用、所学即所卖"——而不是脱离专业的临时兼职。</p>
+    <div class="match reveal d1">
+      <div class="match-row">
+        <div class="mcol">
+          <div class="ml">贵校相关专业</div>
+          <div class="mtags">
+            <span>酒店管理与数字化运营</span>
+            <span>高星级饭店运营与管理</span>
+            <span>电子商务 · 网络营销</span>
+            <span>数字媒体 · 影视制作</span>
+          </div>
+        </div>
+        <div class="mx">×</div>
+        <div class="mcol">
+          <div class="ml">我们提供的项目</div>
+          <div class="mtags gold">
+            <span>真实酒店 / 文旅货盘</span>
+            <span>真实直播间运营</span>
+            <span>短视频内容创作</span>
+            <span>对口岗位与就业通道</span>
+          </div>
+        </div>
+      </div>
+      <div class="meq">＝ <b>专业对口</b>的直播实训，毕业直通酒旅文旅行业</div>
+    </div>
+    <div class="why-grid">
+      <div class="why reveal d1"><h4>所学即所用</h4><p>酒店专业学生用直播卖真实酒店产品，课堂知识当场变现，学习动力翻倍。</p></div>
+      <div class="why reveal d2"><h4>对口就业</h4><p>实训方向与酒旅、文旅、电商产业精准衔接，就业出口清晰、专业不浪费。</p></div>
+      <div class="why reveal d3"><h4>名正言顺</h4><p>真实项目支撑的对口实训，是规范的产教融合，经得起检验、可对外展示。</p></div>
+    </div>
   </div>
 </section>
 
@@ -362,7 +417,7 @@
     <h3 class="reveal">一个能写进招生简章的<br>差异化亮点</h3>
     <p class="desc reveal">"与抖音官方服务商共建新媒体直播实训基地"——这是同类院校少有的产教融合特色，天然具备招生吸引力。</p>
     <div class="reveal d1">
-      <div class="point"><span class="mk"></span><p><b>特色专业方向</b>：新媒体直播运营，紧贴产业前沿，区别于传统专业设置。</p></div>
+      <div class="point"><span class="mk"></span><p><b>对口专业升级</b>：为酒店管理、电子商务等现有专业注入直播实训方向，专业更具竞争力，不另起炉灶。</p></div>
       <div class="point"><span class="mk"></span><p><b>权威背书</b>：抖音官方服务商共建，专业含金量与可信度直接拉满。</p></div>
       <div class="point"><span class="mk"></span><p><b>看得见的成果</b>：学生真实作品、真实业绩可作为招生宣传与开放日展示素材。</p></div>
     </div>
@@ -376,7 +431,7 @@
     <h3 class="reveal">真设备 · 真项目<br>学生在实战中成长并获益</h3>
     <p class="desc reveal">区别于纸上教学，我们带来真实的直播间、真实的品牌项目与平台资源，让每一次实训都是一次真实的职业演练。</p>
     <div class="reveal d1">
-      <div class="point"><span class="mk"></span><p><b>真实场景</b>：真直播间、真设备、真品牌项目，所学即所用。</p></div>
+      <div class="point"><span class="mk"></span><p><b>专业对口 · 真实场景</b>：酒店专业学生播真实酒店货盘、电商专业学生做运营，真直播间真设备，所学即所卖。</p></div>
       <div class="point"><span class="mk"></span><p><b>真实产出</b>：学生在实训中沉淀真实作品与数据，丰富个人履历。</p></div>
       <div class="point"><span class="mk"></span><p><b>实训回报</b>：参与项目的学生可获得相应的实训补贴与收入，激发积极性。</p></div>
     </div>
